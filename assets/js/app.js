@@ -1062,7 +1062,7 @@
     $$('input[name="need"]', form).forEach(c => { if ((d.needs || []).indexOf(c.value) > -1) c.checked = true; });
     const note = $('#prefill');
     if (note) {
-      $('#prefillTxt').textContent = d.label ? ` — ${d.label}` : '';
+      $('#prefillTxt').textContent = d.label ? `: ${d.label}` : '';
       note.classList.add('is-on');
       $('#prefillX').addEventListener('click', () => {
         msg.value = '';

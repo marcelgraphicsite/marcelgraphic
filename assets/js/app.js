@@ -373,7 +373,7 @@
       c.classList.add('go');
       root.classList.remove('no-scroll');
       setTimeout(() => { root.classList.remove('is-intro'); openGate(); }, 300); // razem z ruszeniem kurtyny
-      setTimeout(() => { const tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#ffffff'); }, 850); // pasek przeglądarki znów biały, gdy kurtyna w połowie
+      setTimeout(() => { const tc = $('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', '#f4f3ef'); }, 850); // pasek przeglądarki znów kremowy, gdy kurtyna w połowie
       setTimeout(() => c.remove(), 1600);
       c.removeEventListener('click', skip);
       removeEventListener('keydown', skip);
@@ -441,7 +441,7 @@
       const time = vt;
       if (!blendStart && gateOpen) blendStart = now;
       const k = from === to ? 1 : (blendStart ? ease(clamp((now - blendStart) / 2400, 0, 1)) : 0);
-      ctx.fillStyle = '#ffffff';
+      ctx.fillStyle = '#f4f3ef';
       ctx.fillRect(0, 0, W, H);
       const M = Math.max(W, H);
       const doc = document.documentElement;

@@ -6,8 +6,8 @@
   "scope": "./",
   "display": "browser",
   "lang": "pl",
-  "background_color": "#f4f3ef",
-  "theme_color": "#f4f3ef",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
   "icons": [
     {
       "src": "assets/img/apple-touch-icon.png",

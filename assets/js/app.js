@@ -77,7 +77,7 @@
   /* ---------- mapa podstron (kolejność = kierunek przejścia) ---------- */
   const ORDER = { index: 0, prace: 1, uslugi: 2, cennik: 3, 'o-mnie': 4, kontakt: 5, 'luxe-salon': 6, 'vesper-barber': 6, 'zar-burger': 6, poradnik: 6, 'ile-kosztuje-strona-internetowa': 6.5, 'strona-internetowa-czy-facebook': 6.5, 'jak-zdobyc-opinie-google': 6.5, 'polityka-prywatnosci': 7, 'strony-internetowe-sieradz': 2.5, 'prowadzenie-social-media': 2.5, 'karty-nfc-opinie-google': 2.5, 'strona-internetowa-dla-restauracji': 6.5, 'strona-internetowa-dla-salonu-urody': 6.5, 'jak-zalozyc-wizytowke-google': 6.5, 'landing-page-czy-strona-wizytowka': 6.5, 'czy-twoja-firma-jest-widoczna-w-google': 6.5 };
   const NUMS = { index: '00', prace: '01', uslugi: '02', cennik: '03', 'o-mnie': '04', kontakt: '05', 'luxe-salon': '↗', 'vesper-barber': '↗', 'zar-burger': '↗', poradnik: '06', 'ile-kosztuje-strona-internetowa': '06', 'strona-internetowa-czy-facebook': '06', 'jak-zdobyc-opinie-google': '06', 'polityka-prywatnosci': '07', 'strony-internetowe-sieradz': '02', 'prowadzenie-social-media': '02', 'karty-nfc-opinie-google': '02', 'strona-internetowa-dla-restauracji': '06', 'strona-internetowa-dla-salonu-urody': '06', 'jak-zalozyc-wizytowke-google': '06', 'landing-page-czy-strona-wizytowka': '06', 'czy-twoja-firma-jest-widoczna-w-google': '06' };
-  const CONCEPTS = { luxe: 'Luxe Salon', vesper: 'Vesper Barber', zar: 'ŻAR Burger' };
+  const CONCEPTS = { d94: '94 Detailing', luxe: 'Luxe Salon', vesper: 'Vesper Barber', zar: 'ŻAR Burger' };
   const keyOf = url => {
     const f = url.pathname.split('/').pop();
     if (!f) return 'index';
@@ -1280,11 +1280,12 @@
     const dev = $('#device'), frame = $('#devFrame'), poster = $('#devPoster'), play = $('#devPlay'), url = $('#devUrl');
     const tabs = $$('.ptab'), ind = $('.ptabs .tabs__ind'), devBtns = $$('[data-dev]');
     const PR = {
-      luxe: { file: 'luxe-salon', dom: 'luxe-salon.pl', img: 'luxe', n: '01' },
-      vesper: { file: 'vesper-barber', dom: 'vesper-barber.pl', img: 'vesper', n: '02' },
-      zar: { file: 'zar-burger', dom: 'zar-burger.pl', img: 'zar', n: '03' }
+      d94: { file: '94-detailing', dom: '94detailing.pl', img: '94detailing', n: '01', open: 'https://94detailing.pl/' },
+      luxe: { file: 'luxe-salon', dom: 'luxe-salon.pl', img: 'luxe', n: '02' },
+      vesper: { file: 'vesper-barber', dom: 'vesper-barber.pl', img: 'vesper', n: '03' },
+      zar: { file: 'zar-burger', dom: 'zar-burger.pl', img: 'zar', n: '04' }
     };
-    let proj = 'luxe', mode = innerWidth < 760 ? 'phone' : 'desk', live = false, loaded = '';
+    let proj = 'd94', mode = innerWidth < 760 ? 'phone' : 'desk', live = false, loaded = '';
     const place = () => {
       const c = tabs.find(x => x.dataset.proj === proj);
       if (!c || !ind) return;
@@ -1310,12 +1311,14 @@
     const renderInfo = animate => {
       const P = PR[proj], D = (t().projects || {})[proj] || {};
       const set = () => {
-        $('#stNum').textContent = `${P.n} / 03`;
+        $('#stNum').textContent = `${P.n} / 04`;
         $('#stTitle').textContent = CONCEPTS[proj];
         $('#stCat').innerHTML = D.cat || '';
         $('#stDesc').innerHTML = D.desc || '';
         ['m1', 'm2', 'm3', 'm4'].forEach((m, i) => { $('#stM' + (i + 1)).innerHTML = D[m] || ''; });
-        $('#stOpen').href = P.file;
+        const op = $('#stOpen');
+        op.href = P.open || P.file;
+        if (P.open) { op.target = '_blank'; op.rel = 'noopener'; } else { op.removeAttribute('target'); op.removeAttribute('rel'); }
         $('#stWant').dataset.pick = 'concept-' + proj;
         frame.title = t().frame(CONCEPTS[proj]);
       };

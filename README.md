@@ -146,3 +146,4 @@ Zgłoszenia z `kontakt.html` idą na `marcel.graphicsite@gmail.com` przez darmow
 ## Google
 
 Dodaj stronę w Google Search Console, zgłoś `sitemap.xml` i wklej link do strony w swojej wizytówce Google.
+

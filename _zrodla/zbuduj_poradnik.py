@@ -7,6 +7,8 @@ Szablonem (nagłówek, menu, kurtyna, stopka) jest polityka-prywatnosci.html.
 Karty pakietów na stronach usług kopiuję przy budowaniu z cennik.html — pakiety zmieniasz tylko tam.
 Na końcu powstają: feed.xml (kanał RSS poradnika) i sitemap.xml (wszystkie strony bez „noindex”;
 data zmiany = data ostatniego commita pliku albo dzisiejsza, jeśli plik jest zmieniony).
+UWAGA (22.12.2026): po ostatnim budowaniu pliki HTML poprawiano ręcznie (bez numerów sekcji, strzałek i długich myślników).
+Ten skrypt cofnąłby te poprawki, więc najpierw przenieś je do szablonów poniżej i do plików z treścią.
 Folder _zrodla nie jest publikowany przez GitHub Pages (Jekyll pomija foldery z „_”).
 """
 import datetime

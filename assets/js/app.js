@@ -550,35 +550,38 @@
   mod('pin', () => {
     const pin = $('#pin');
     if (!pin) return;
-    const ghosts = $$('.ghost-row', pin), blobs = $$('.blob', pin);
-    let last = -1;
+    const ghosts = $$('.ghost-row', pin), blobs = $$('.blob', pin), hint = $('#scrollHint'), cap = $('#pinCap');
+    let VH = innerHeight, W = innerWidth, last = -1;
     // napisy w tle: przesunięcie od przewijania (xs, % szerokości wiersza) + dryf w bezruchu (ds, px)
     const xs = ghosts.map((g, i) => (i % 2 ? -34 : 0)), ds = ghosts.map(() => 0);
     const paint = () => ghosts.forEach((g, i) => {
       g.style.transform = `translate3d(${xs[i].toFixed(3)}%,0,0)` + (ds[i] ? ` translate3d(${ds[i].toFixed(1)}px,0,0)` : '');
     });
-    // 0 = sekcja dopiero wchodzi od dołu ekranu, 1 = właśnie wyszła górą
-    const upd = () => {
-      if (RM) return;
-      const r = pin.getBoundingClientRect(), p = clamp((innerHeight - r.top) / (innerHeight + r.height), 0, 1);
+    addEventListener('resize', () => {
+      if (innerWidth !== W || Math.abs(innerHeight - VH) > 160) { W = innerWidth; VH = innerHeight; }
+    }, { passive: true });
+    scrollFns.push(() => {
+      const total = Math.max(1, pin.offsetHeight - VH);
+      const p = clamp((scrollY - pin.offsetTop) / total, 0, 1);
       if (Math.abs(p - last) < 0.0005) return;
       last = p;
+      if (hint) hint.style.opacity = p > 0.06 ? '0' : '1';
+      if (cap) cap.style.opacity = p > 0.06 ? '0' : '';
+      if (RM) return;
       ghosts.forEach((g, i) => { xs[i] = i % 2 === 0 ? -p * 34 : (p - 1) * 34; });
       paint();
       blobs.forEach((b, i) => {
         const d = i % 2 === 0 ? 1 : -1;
         b.style.transform = `translate3d(${(d * p * 60).toFixed(1)}px,${(d * p * -42).toFixed(1)}px,0) scale(${(1 + p * 0.35).toFixed(3)})`;
       });
-    };
-    scrollFns.push(upd);
-    upd();
+    });
 
     // bezruch: po 10 s bez przewijania, myszki, dotyku i klawiatury napisy w tle same jadą dalej, tak jak przy
     // przewijaniu (co drugi w lewo, co drugi w prawo); dowolny ruch łagodnie je zatrzymuje. Tylko gdy widać początek
     // strony i karta jest na wierzchu; bez „ogranicz ruch” i w trybie lekkim nic nie jedzie.
     if (RM || !ghosts.length) return;
     const IDLE = 10000, SPEED = 0.032; // ms bezruchu; prędkość w szerokościach ekranu na sekundę
-    let lastAct = performance.now(), timer = 0, drifting = false, v = 0, raf = 0, prev = 0, vis = false, per = [];
+    let lastAct = performance.now(), timer = 0, drifting = false, v = 0, raf = 0, prev = 0, vis = true, per = [];
     const period = g => { // szerokość jednego „Marcel Struszczak · ” — o tyle napis może przeskoczyć bez śladu
       const t = g.firstChild, txt = t && t.nodeType === 3 ? t.textContent : '', k = txt.indexOf(txt.slice(0, 6), 1);
       if (k < 1) return 0;
@@ -613,7 +616,7 @@
     arm();
   });
 
-  /* ---------- start: litery nazwiska chudną pod kursorem (tylko myszka; krój zmienny 400–700) ---------- */
+  /* ---------- start: litery nazwiska chudną pod kursorem (tylko myszka; krój zmienny 300–700) ---------- */
   mod('nameWeight', () => {
     const word = $('.pin-word'), stage = word && word.closest('.pin-stage');
     if (!word || !stage || !FINE || RM) return;
@@ -628,7 +631,7 @@
       });
       n.replaceWith(f);
     });
-    const BASE = 700, THIN = 400;
+    const BASE = 600, THIN = 300;
     const cur = letters.map(() => BASE);
     let mx = -1e4, my = -1e4, raf = 0;
     const tick = () => {
@@ -650,20 +653,6 @@
     const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
     stage.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; mx = e.clientX; my = e.clientY; go(); }, { passive: true });
     stage.addEventListener('pointerleave', () => { mx = my = -1e4; go(); });
-  });
-
-  /* ---------- start: telefon obok okna przewija stronę klienta razem z Twoim przewijaniem ---------- */
-  mod('start', () => {
-    const dev = $('#startDev'), img = $('#startTel');
-    if (!dev || !img || RM) return;
-    let last = -1;
-    scrollFns.push(() => {
-      if (innerWidth < 640) return;
-      const p = clamp(scrollY / Math.max(1, innerHeight * 1.05), 0, 1);
-      if (Math.abs(p - last) < 0.001) return;
-      last = p;
-      img.style.transform = `translate3d(0,${(-p * 41).toFixed(2)}%,0)`;
-    });
   });
 
   /* ---------- start: rotujące słowo w nagłówku ---------- */
